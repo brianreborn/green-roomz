@@ -34,7 +34,8 @@ Commands:
   compile [--manifest path] [--check]   (write build/prompts/ stock system prompts)
   prime [--manifest path] [--only a,b]  (snapshot each agent's stock-prompt KV as "default")
   serve [--manifest path] [--host address] [--port number]
-  graph-proxy --manifest path   (graph-declared local aliases; loopback-only proxy)
+  graph-proxy --manifest path   (graph-declared local aliases; loopback-only proxy;
+                                 retry_deadline_ms in the manifest or GREEN_ROOMZ_GRAPH_RETRY_DEADLINE_MS, default 180000)
   deploy [--manifest path] [--host address] [--port number] [--quick] [--prime]
   benchmark [alias|all] [--manifest path] [--quick] [--force]
   fingerprint [--manifest path]

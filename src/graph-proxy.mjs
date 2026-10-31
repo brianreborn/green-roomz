@@ -10,6 +10,25 @@ function integer(value, min, max) {
   return Number.isInteger(value) && value >= min && value <= max;
 }
 
+export const DEFAULT_RETRY_DEADLINE_MS = 180_000;
+const RETRY_DEADLINE_ENV = 'GREEN_ROOMZ_GRAPH_RETRY_DEADLINE_MS';
+const MAX_RETRY_DEADLINE_MS = 3_600_000;
+
+/**
+ * How long a refused/starting backend is retried before 502: manifest `retry_deadline_ms`,
+ * else env GREEN_ROOMZ_GRAPH_RETRY_DEADLINE_MS, else 180 s (unchanged default). 0 = no retry.
+ */
+export function retryDeadlineMs(manifest, env = process.env) {
+  if (manifest?.retry_deadline_ms !== undefined) return manifest.retry_deadline_ms;
+  const raw = env?.[RETRY_DEADLINE_ENV];
+  if (raw === undefined || raw === '') return DEFAULT_RETRY_DEADLINE_MS;
+  const value = Number(raw);
+  if (!integer(value, 0, MAX_RETRY_DEADLINE_MS) || !/^\d+$/.test(raw.trim())) {
+    throw new Error(`${RETRY_DEADLINE_ENV} must be an integer 0-${MAX_RETRY_DEADLINE_MS} (ms), got ${JSON.stringify(raw)}`);
+  }
+  return value;
+}
+
 export function validateGraphProxyManifest(manifest) {
   if (!manifest || manifest.schema_version !== 1 || typeof manifest.graph_host !== 'string' || !manifest.graph_host) {
     throw new Error('graph-proxy manifest needs schema_version 1 and graph_host');
@@ -17,6 +36,9 @@ export function validateGraphProxyManifest(manifest) {
   const gateway = manifest.gateway;
   if (!gateway || !LOOPBACK.has(gateway.host) || !integer(gateway.port, 1, 65535)) {
     throw new Error('graph-proxy gateway must use a loopback host and port 1-65535');
+  }
+  if (manifest.retry_deadline_ms !== undefined && !integer(manifest.retry_deadline_ms, 0, MAX_RETRY_DEADLINE_MS)) {
+    throw new Error(`graph-proxy retry_deadline_ms must be an integer 0-${MAX_RETRY_DEADLINE_MS}`);
   }
   if (!manifest.aliases || typeof manifest.aliases !== 'object' || Array.isArray(manifest.aliases)
       || !Object.keys(manifest.aliases).length) {
@@ -85,8 +107,9 @@ function modelRecord(alias, backend) {
   };
 }
 
-export function createGraphProxyServer(input, { fetchImpl = fetch } = {}) {
+export function createGraphProxyServer(input, { fetchImpl = fetch, env = process.env } = {}) {
   const manifest = validateGraphProxyManifest(input);
+  const retryDeadline = retryDeadlineMs(manifest, env);
   const server = http.createServer(async (request, response) => {
     const pathname = new URL(request.url ?? '/', 'http://127.0.0.1').pathname;
     if (request.method === 'GET' && (pathname === '/health' || pathname === '/v1/health')) {
@@ -144,7 +167,7 @@ export function createGraphProxyServer(input, { fetchImpl = fetch } = {}) {
         body,
         target: new URL(route.path, backend.url).toString(),
         config: {
-          retry_deadline_ms: 180_000,
+          retry_deadline_ms: retryDeadline,
           retry_initial_ms: 150,
           retry_max_ms: 2000,
           upstream_timeout_ms: 600_000,
