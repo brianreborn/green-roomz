@@ -231,9 +231,9 @@ test('three domain types are distinct', () => {
   assert.equal(VERBS.includes(rec.grade), false);
 });
 
-test('Note9 missing cap rejects secure_reboot', () => {
-  const note9 = createRespond({ platform: 'note9', aidRoot: false, bootId: { hi: 4, lo: 4 } });
-  const missing = note9.secure_reboot({ ticket: { hi: 0xCE50, lo: 41 } }, { callerRole: 'respond' });
+test('android-phone-1 missing cap rejects secure_reboot', () => {
+  const androidPhone = createRespond({ platform: 'android-phone-1', aidRoot: false, bootId: { hi: 4, lo: 4 } });
+  const missing = androidPhone.secure_reboot({ ticket: { hi: 0xCE50, lo: 41 } }, { callerRole: 'respond' });
   assert.equal(missing.kind, 'reject');
   assert.match(missing.reason, /missing capability/);
   assert.notEqual(missing.ok, true);
@@ -344,4 +344,10 @@ test('boot-id mismatch is not applied; halt(machine) v1-illegal; ttl is a parame
   assert.equal(first.kind, 'reject');
   assert.equal(second, first);
   assert.equal(first.voted, false);
+});
+
+test('legacy note9 platform alias still rejects secure_reboot', () => {
+  const legacy = createRespond({ platform: 'note9', aidRoot: false, bootId: { hi: 4, lo: 4 } });
+  const missing = legacy.secure_reboot({ ticket: { hi: 0xCE50, lo: 41 } }, { callerRole: 'respond' });
+  assert.match(missing.reason, /missing capability/);
 });

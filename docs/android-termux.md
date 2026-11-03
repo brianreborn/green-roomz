@@ -1,4 +1,4 @@
-# Note 9 Termux onboarding (2026-08-29, shalom USB)
+# android-phone-1 Termux onboarding (2026-08-29, shalom USB)
 
 No root. Do not `adb push` into Termux private dirs. Do not `su`.
 
@@ -29,7 +29,7 @@ Pack on shalom: `C:\LocalAI\android-pack\arm64-v8a` (~219 MB). Model: `C:\LocalA
 |---|---|---|
 | `/data/local/tmp/grz` | `shell` 777 | adb drop zone (bin/lib/models + scripts). **SELinux: Termux cannot execute here.** |
 | `~/grz-runtime` | Termux | copied ELF + wrap `run-llama-server.sh` (this is what GRZ spawns) |
-| `~/green-roomz` | Termux | JS tree, manifest `config/agents.note9.json` |
+| `~/green-roomz` | Termux | JS tree, manifest `config/agents.android-phone-1.json` |
 | `/sdcard/Download/grz` | sdcard_rw | logs after `termux-setup-storage` (`setup.log`, `serve.pid`) |
 
 Gateway: Termux `node` `127.0.0.1:8080`. From shalom: `adb forward tcp:18080 tcp:8080` then `http://127.0.0.1:18080`.
@@ -57,17 +57,17 @@ Resident **tool-router-agent** `:8187` is the only GGUF on the phone. Other alia
 
 | file | use |
 |---|---|
-| `config/agents.note9.json` | Termux manifest (`${HOME}/grz-runtime/…`) |
-| `scripts/note9-termux-setup.sh` | pkg nodejs, copy runtime into `$HOME`, validate, serve |
-| `scripts/note9-enable-external-apps.sh` | `allow-external-apps=true` |
-| `scripts/note9-restart-serve.sh` | copy `src/memory.mjs`, kill pidfile, serve |
-| `scripts/note9-run-llama-server.termux.sh` | example wrap (device copy lives in `$HOME/grz-runtime`) |
+| `config/agents.android-phone-1.json` | Termux manifest (`${HOME}/grz-runtime/…`) |
+| `scripts/android-termux-setup.sh` | pkg nodejs, copy runtime into `$HOME`, validate, serve |
+| `scripts/android-enable-external-apps.sh` | `allow-external-apps=true` |
+| `scripts/android-restart-serve.sh` | copy `src/memory.mjs`, kill pidfile, serve |
+| `scripts/android-run-llama-server.termux.sh` | example wrap (device copy lives in `$HOME/grz-runtime`) |
 
 Push scripts with `adb push` to `/data/local/tmp/grz/` (`chmod 644`) and run **`bash /data/local/tmp/grz/setup.sh`** from a Termux prompt (bash reads tmp; it does not exec the file bit).
 
 ## RAM admission
 
-`src/memory.mjs`: headroom **2 GiB** if `os.totalmem() >= 8 GiB`, else **256 MiB**. Without that, Note 9 rejected cpu-4 (`estimate ~1.27 GiB + 2 GiB headroom > ~3.0 GiB free`).
+`src/memory.mjs`: headroom **2 GiB** if `os.totalmem() >= 8 GiB`, else **256 MiB**. Without that, android-phone-1 rejected cpu-4 (`estimate ~1.27 GiB + 2 GiB headroom > ~3.0 GiB free`).
 
 ## Next (not done)
 

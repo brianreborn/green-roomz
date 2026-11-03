@@ -8,7 +8,7 @@
  * encrypt-volumes is out_of_v1. lockdown / reboot / secure_reboot stay uncallable
  * (throw). Do not wipe swap/RAM. Missing capability => reject, never no-op.
  *
- * Note 9 / no AID_ROOT: map / wipe / secure_reboot reject with capability missing.
+ * Android (e.g. android-phone-1) / no AID_ROOT: map / wipe / secure_reboot reject with capability missing.
  * No 3-replica vote. No mapped-host GPU ring.
  */
 
@@ -105,7 +105,8 @@ function hasAidRoot(opts, options) {
   if (explicit === true) return true;
   if (explicit === false) return false;
   const platform = String(opts.platform ?? options.platform ?? '').toLowerCase();
-  if (platform === 'note9' || platform === 'android' || platform === 'stock-note9') return false;
+  // 'note9' / 'stock-note9' kept as legacy aliases for older configs.
+  if (platform === 'android' || platform === 'android-phone-1' || platform === 'note9' || platform === 'stock-note9') return false;
   return true;
 }
 

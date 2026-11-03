@@ -42,7 +42,7 @@ Bar scale: tok/s 1#≈1; tok/W 1#≈0.25; J/tok 1#≈1 J. Width 40 (clip; shalom
 ```
 shalom      48    meas  ########################################   2026-08-29 CPU ngl0 tg8 (clip@40); Vulkan ngl99 tg8=8.4
 pixel8      20–40 est   ################################........
-note9       23.8  meas  #######################.................   2026-08-29 CPU 4t tg32 (pp64=36.8); no root
+android-phone-1       23.8  meas  #######################.................   2026-08-29 CPU 4t tg32 (pp64=36.8); no root
 EN2251       4–10 hyp   ##########..............................   Puma7 dual Atom if shelled AND ≥1GB free
 godslove     4–8  est   ########................................
 qodesh       3.0  meas  ###.....................................   2026-08-29 8-tok; was 2.5
@@ -61,7 +61,7 @@ J3B          0    hyp   ........................................   BT headset/do
 ```
 pixel8      5–8     est ################################
 shalom      2.7–4.0 meas ############........................    48 tok/s / 12–18 W
-note9       3–5     est ################........................   23.8 tok/s / 5–8 W load
+android-phone-1       3–5     est ################........................   23.8 tok/s / 5–8 W load
 EN2251      0.4–1.0 hyp ####....................................   ~10–17 W Hitron wall
 SAX2V1R     0.2–0.6 hyp ##......................................   ~8–15 W AP load
 godslove    0.10–0.20 est #.......................................
@@ -77,7 +77,7 @@ K243Y / IMW1202 / CKS5TW / J3B   0  (cannot run 0.5B)
 ```
 pixel8      0.15–0.3 est #.......................................
 shalom      0.25–0.4 meas #.......................................   12–18 W / 48 tok/s
-note9       0.3–0.7 est #.......................................
+android-phone-1       0.3–0.7 est #.......................................
 EN2251      1–3   hyp   ###.....................................
 SAX2V1R     2–6   hyp   ######..................................
 godslove    5–12  est   ############............................
@@ -102,7 +102,7 @@ Rejected for not apparently very feasible as **workers**: K243Y, IMW1202, CKS5TW
 | **qodesh** | live | GRZ | **16 GB** DDR3 | yes — **3.0 meas** CPU |
 | **godslove** | live OS | FreeBSD | **8 GB** | likely |
 | **pixel8** | userland | KernelSU | 8 GB class | likely; no 0.5B meas yet |
-| **note9** | userland (no root used) | ADB shell `/data/local/tmp/grz` on shalom | **5.7 GB** (MemTotal 5710492 kB; ~3.0 GB avail) | **SM-N960U / SDM845 / Adreno 630** — **23.8 meas** CPU tg32 |
+| **android-phone-1** | userland (no root used) | ADB shell `/data/local/tmp/grz` on shalom | **5.7 GB** (MemTotal 5710492 kB; ~3.0 GB avail) | **SM-N960U / SDM845 / Adreno 630** — **23.8 meas** CPU tg32 |
 | **QD65NF** | userland | ADB | SoC **max 2 GB** DDR3 | tight under Fire OS |
 | **TU7000** | userland | SDB | unpublished | unknown; 4-core Crystal 4K |
 | **SAX2V1R** | uart | none | unpublished (**≠** SAX1 2 GB) | unknown until silk |
@@ -119,7 +119,7 @@ Rejected for not apparently very feasible as **workers**: K243Y, IMW1202, CKS5TW
 | shalom | 12–18 | 7520U 15 W TDP; short 0.5B CPU, no extra panel in the worker number |
 | qodesh | 55–65 | Athlon II + 8600 GT wall (assumed; not metered) |
 | pixel8 | 4–6 | phone SoC load |
-| note9 | 5–8 | phone |
+| android-phone-1 | 5–8 | phone |
 | godslove | 25–40 | i7-620M 35 W TDP |
 | EN2251 | 10–17 | Hitron EN2251-RES max **16.93 W** |
 | SAX2V1R | 8–15 | 12 V AP class |
@@ -137,7 +137,7 @@ Rejected for not apparently very feasible as **workers**: K243Y, IMW1202, CKS5TW
 | **qodesh** | Athlon II X2; **8600 GT 224 MB sm_1.1** (CUDA 6.5 back-compat goal); 16 GB DDR3 | Win11 | **3.0 meas** CPU interim (was 2.5) | N/A (PC; git + GGUF on disk) | live GRZ; GPU path = **build**, not Vulkan |
 | **godslove** | i7-620M; Ironlake/NVS; 8 GB | PQFreeBSD 15 | 4–8 est | FreeBSD install media / ZFS bootenv if set | CPU then GL |
 | **pixel8** | Tensor G3; EdgeTPU | Android+KernelSU | 20–40 est | **Yes** — factory images / Android Flash Tool / fastboot | Termux/sidecar |
-| **note9** | **SM-N960U** `crownqltesq`; **SDM845**; Adreno 630 (GLES 3.2); 8× Kryo; **5.7 GB**; Android 10 / API 29; serial `27841130ae1c7ece` | Android 10 | **23.8 meas** CPU 4t tg32 (pp64 **36.8**); pack in `/data/local/tmp/grz`, server `:8080` via adb forward | **Yes** — Odin/Heimdall stock + combo firmware widely mirrored | **no-root ADB shell now**; Termux Node gateway needs `allow-external-apps` or manual; OpenCL/Vulkan later |
+| **android-phone-1** | **SM-N960U** `crownqltesq`; **SDM845**; Adreno 630 (GLES 3.2); 8× Kryo; **5.7 GB**; Android 10 / API 29; serial `27841130ae1c7ece` | Android 10 | **23.8 meas** CPU 4t tg32 (pp64 **36.8**); pack in `/data/local/tmp/grz`, server `:8080` via adb forward | **Yes** — Odin/Heimdall stock + combo firmware widely mirrored | **no-root ADB shell now**; Termux Node gateway needs `allow-external-apps` or manual; OpenCL/Vulkan later |
 | **QD65NF** | **55QD65NF** Costco Fire TV QLED; **MT9602** 4×A53 @ 1.5 GHz + Mali-G52 2EE MC1; SoC **max 2 GB** DDR3; 55" rated **125 W** | **Fire TV** | **2–6 est** | **Partial** — Fire TV USB recovery / Amazon factory reset; Hisense USB update packages exist by SKU; not as clean as Pixel fastboot. Confirm exact recovery menu on unit. | **ADB easy; full root not.** Sideload/dev options = Fire TV normal. No public one-click Magisk for this Fire OEM SKU. Cousin: Hisense **Google/VIDAA** U8N MT9618 has XDA Magisk (UART+fastboot unlock) — different OS/SoC. Fire sticks/Cubes have exploits; **OEM Fire panels generally do not.** |
 | **SAX2V1R** | Sercomm **IP6442B**; FCC **P27IP6442B**; Spectrum SAX2V1R; Wi‑Fi 6E (PHY up to 4803.9 Mbps); 12 V. Cousin SAX1V1K = Askey IPQ8072A + 2 GB + OpenWrt — **different SoC, do not assume 2 GB** | Spectrum Linux | **2–6 hyp** | **Partial** — dual U-Boot slots on Askey cousins; dump eMMC before flash; stock Spectrum image hard to re-fetch (ISP). Dump first. | UART |
 | **TU7000** | 2020 Crystal UHD; **Crystal Processor 4K** (4 cores advertised); Tizen 5.5; Bishop Fox path demoed on **UN43TU700D** | Tizen | **1–4 hyp** | **Yes** — Samsung USB firmware / SmartThings / factory reset; Tizen recovery documented | SDB |
@@ -162,7 +162,7 @@ Rejected for not apparently very feasible as **workers**: K243Y, IMW1202, CKS5TW
 | **E472VLE** (2012 VIA Yahoo) | **Era rooted; SKU sparse** | Old Vizio/MTK UART service-jack + cmd inject (XDA); later SmartCast = Exploitee.rs / L9 RCE (newer). Google TV Co-Star / Hisense Pulse: early ADB-root (DEF CON-adjacent Google TV talks). Exact E472VLE: **no** modern guide. |
 | **K243Y** scaler | **No** | Monitor OSD MCU — not a public root scene. |
 | **IMW1202 / CKS5TW / J3B** | **No named roots** | Generic BT audio MCU / Qualcomm aptX / Jawbone-CSR class practice only. No DEF CON SKU writeups found. |
-| **pixel8 / note9** | **Yes** | Mainstream (KernelSU / Magisk). |
+| **pixel8 / android-phone-1** | **Yes** | Mainstream (KernelSU / Magisk). |
 
 **DEF CON takeaway:** cable/Puma path is the conference-hardened one (CableTap, IoT Village). Spectrum Wi-Fi = OpenWrt community. Tizen TU7000 = published SDB break. Fire OEM panel ≠ Fire Stick scene.
 
@@ -184,7 +184,7 @@ Own gear only. Theory, not a recipe — no payloads. Prefer interfaces a normal 
 | **CKS5TW** | BT LE + classic; **charging case** USB; phone companion app | Case is often the DFU master: plug case USB → look for DFU/HID/Audio class. App OTA to case then buds. Qualcomm audio path → QACT/DFU-style interfaces on cousins. Best public bet: **case USB DFU** or app-captured OTA blob replay with patched image. | Dump buds + case separately; don’t brick both. |
 | **J3B** | BT and/or USB if it’s the Jawbone **dongle** form | If USB dongle: enumerate as sound card/HID — CSR/BlueCore cousins historically had DFU over USB. If headset: same as CKS5TW (case DFU + BT OTA). Confirm silk before assuming Jawbone vs generic JieLi TWS (JieLi has public flash tools). | Chip-off last. |
 
-**Skip (already accessible):** qodesh, shalom, godslove, pixel8, note9.
+**Skip (already accessible):** qodesh, shalom, godslove, pixel8, android-phone-1.
 
 **Order to try (public-first):** TU7000 SDB → QD65NF ADB userland → EN2251 `192.168.100.1` → SAX2 LAN/app fingerprint → E472 service/USB era tricks → BT CE toys (IMW/CKS/J3B) → K243Y DDC.
 
@@ -217,7 +217,7 @@ Own gear only. Theory, not a recipe — no payloads. Prefer interfaces a normal 
 - **SAX2V1R** FCC P27IP6442B / Sercomm IP6442B / 12 V / Wi-Fi 6E. OpenWrt has **SAX1V1K only** (IPQ8072A + 2 GB). Do not copy those specs onto SAX2.
 - Live GRZ on shalom still **degraded** (7B/4B impractical vs current free RAM); nexus :8187 resident.
 
-**Still confirm on the box:** J3B Jawbone vs JieLi; SAX2 SoC from FCC internals / UART; EN2251 Atom MHz + `free`; TU7000 exact size + RAM; QD65NF populated RAM vs 2 GB cap; pixel8 Termux 0.5B meas. **note9 SKU done** (SM-N960U SDM845).
+**Still confirm on the box:** J3B Jawbone vs JieLi; SAX2 SoC from FCC internals / UART; EN2251 Atom MHz + `free`; TU7000 exact size + RAM; QD65NF populated RAM vs 2 GB cap; pixel8 Termux 0.5B meas. **android-phone-1 SKU done** (SM-N960U SDM845).
 
 ---
 
@@ -260,7 +260,7 @@ Landed `b1c034f`. User-facing resident completions do **not** inject `tool-route
 
 ---
 
-## Note 9 test status (USB on shalom, 2026-08-29)
+## android-phone-1 test status (USB on shalom, 2026-08-29)
 
 | gate | status |
 |---|---|
@@ -272,7 +272,7 @@ Landed `b1c034f`. User-facing resident completions do **not** inject `tool-route
 | tool-router-agent | **ready** resident; chat 200 ~4.5 s via forward |
 | Specialists | unavailable (no extra GGUFs) |
 | Do not | execute ELF from `/data/local/tmp` as Termux (SELinux); do not Magisk |
-| Handoff | `docs/note9-termux.md` |
+| Handoff | `docs/android-termux.md` |
 
 ---
 
@@ -288,20 +288,20 @@ Reuse existing Android cross-build, do not invent a third SDK:
 | 0.5B Q4 | `C:\LocalAI\Qwenstral-Small-3.1-0.5B.Q4_K_M.gguf` (432 MiB) | copy last, with the ELF |
 | Gateway | this repo, Node, no native addon | Termux `nodejs`; `--manifest config/agents.android.json` |
 
-**Yes, CPU pack can be built entirely on shalom.** One **arm64-v8a** ELF: `ANDROID_PLATFORM=android-28` (Note 9), `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` (Pixel 8 16K). `scripts/android-cross-build.ps1` is **CPU-only today** (`GGML_VULKAN` / `GGML_OPENCL` off). KleidiAI + `GGML_CPU_ALL_VARIANTS` is the shared CPU path, not a GPU path.
+**Yes, CPU pack can be built entirely on shalom.** One **arm64-v8a** ELF: `ANDROID_PLATFORM=android-28` (android-phone-1), `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` (Pixel 8 16K). `scripts/android-cross-build.ps1` is **CPU-only today** (`GGML_VULKAN` / `GGML_OPENCL` off). KleidiAI + `GGML_CPU_ALL_VARIANTS` is the shared CPU path, not a GPU path.
 
 **GPU is not accommodated yet.** `GGML_BACKEND_DL=ON` is there so a later `ggml-vulkan.so` / `ggml-opencl.so` can load beside the same `llama-server`, but those .so files are not built. Pick the backend from the live SoC — not a guess:
 
 | phone | GPU if this SKU | llama.cpp backend to add |
 |---|---|---|
-| **note9 SM-N960U** | **Adreno 630** (live GLES: Qualcomm, OpenGL ES 3.2) | **OpenCL first** (llama.cpp Snapdragon recipe) and/or Vulkan. Not Mali. Hexagon HTP packs target newer SoCs — do not assume SDM845 DSP. |
+| **android-phone-1 SM-N960U** | **Adreno 630** (live GLES: Qualcomm, OpenGL ES 3.2) | **OpenCL first** (llama.cpp Snapdragon recipe) and/or Vulkan. Not Mali. Hexagon HTP packs target newer SoCs — do not assume SDM845 DSP. |
 | **pixel8** Tensor G3 | Mali-G715 | Vulkan + KleidiAI CPU |
 
-Until `adb` can `getprop ro.hardware` / `dumpsys SurfaceFlinger`, do not turn on OpenCL (needs Khronos ICD in the NDK sysroot) or Vulkan (needs glslc + Android loader). Hexagon is Snapdragon-only and not for this Note 9 until the SKU is SDM.
+Until `adb` can `getprop ro.hardware` / `dumpsys SurfaceFlinger`, do not turn on OpenCL (needs Khronos ICD in the NDK sysroot) or Vulkan (needs glslc + Android loader). Hexagon is Snapdragon-only and not for this android-phone-1 until the SKU is SDM.
 
-**Note 9 USB (shalom, 2026-08-29):** first lead was charge-only (no ADB). Data cable + Allow RSA → `27841130ae1c7ece` **SM-N960U** / SDM845 / Adreno 630 / Android 10 / 5.7 GB. Host key `brian@SHALOM` (`.android\adbkey` 2026-08-19).
+**android-phone-1 USB (shalom, 2026-08-29):** first lead was charge-only (no ADB). Data cable + Allow RSA → `27841130ae1c7ece` **SM-N960U** / SDM845 / Adreno 630 / Android 10 / 5.7 GB. Host key `brian@SHALOM` (`.android\adbkey` 2026-08-19).
 
-**Not in this pack yet:** GPU backends; llama.android **APK** (`minSdk 33` → Pixel 8 only, Note 9 is API 28); native sidecar (handshake stub only); 4B/7B GGUFs.
+**Not in this pack yet:** GPU backends; llama.android **APK** (`minSdk 33` → Pixel 8 only, android-phone-1 is API 28); native sidecar (handshake stub only); 4B/7B GGUFs.
 
 Scripts: `scripts/android-sdk-ndk.ps1` then `scripts/android-cross-build.ps1` → `C:\LocalAI\android-pack\arm64-v8a`. On device: `GRZ_ROOT=... node bin/green-roomz.mjs serve --manifest config/agents.android.json`.
 
@@ -313,7 +313,7 @@ Scripts: `scripts/android-sdk-ndk.ps1` then `scripts/android-cross-build.ps1` �
 - [x] live `/code` with impractical 7B → **resident_fallback** 200 in 3.4s, not 503
 - [x] NDK 29 + CMake 3.31.6 installed into Japanglify SDK
 - [x] `android-cross-build.ps1` → `C:\LocalAI\android-pack\arm64-v8a` **elf64 aarch64** `llama-server`/`cli`/`bench` + CPU KleidiAI `.so` variants (UI stub; cmake install of unused batched-bench skipped; copy bin/lib by hand)
-- [x] note9 ADB — **SM-N960U SDM845 Adreno 630** (was charge-only cable + RSA Allow)
+- [x] android-phone-1 ADB — **SM-N960U SDM845 Adreno 630** (was charge-only cable + RSA Allow)
 
 SKU confirmed: **Snapdragon, not Exynos.** GPU pack = OpenCL/Vulkan, not Mali.
 
@@ -484,7 +484,7 @@ DVD/BD (MTK/ESS/Realtek)  -- firmware practice; stream DSP maybe
 
 1. Finish shalom live agent gate (`curl.exe` `/route` + 8-tok) **before** any phone copy  
 2. Finish NDK/CMake install + `android-cross-build.ps1` on shalom  
-3. Then note9 Termux 0.5B — CPU pack first, **OpenCL/Vulkan Adreno 630** as the GPU add-on (not Mali)  
+3. Then android-phone-1 Termux 0.5B — CPU pack first, **OpenCL/Vulkan Adreno 630** as the GPU add-on (not Mali)  
 4. SAX2V1R FCC internals / UART silk; dump before flash — **do not** flash SAX1 images  
 5. EN2251 `192.168.100.1` fingerprint only; read RAM before believing 4–10 tok/s  
 6. TU7000 SDB if developer mode OK  

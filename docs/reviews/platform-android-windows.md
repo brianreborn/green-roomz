@@ -1,4 +1,4 @@
-# Platform review — Note 9 on qodesh ADB + Windows MVP paths
+# Platform review — android-phone-1 on qodesh ADB + Windows MVP paths
 
 **Reviewer:** Platform Reviewer. **Host:** qodesh (this USB plug). **Date:** 2026-09-07.
 
@@ -9,13 +9,13 @@ Fingerprint only. Did **not** git commit/push, bounce serve, download models, in
 | USB host | **qodesh** — Windows 10 Home 19045 (64-bit), Node v24.19.0, PowerShell 5.1 |
 | ADB | `C:\Users\brian\AppData\Local\Microsoft\WinGet\Packages\Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe\platform-tools\adb.exe` **1.0.41 / 37.0.1-15733141** |
 | Serial | `27841130ae1c7ece` |
-| Device | Galaxy Note 9 **SM-N960U** `crownqltesq` — **not** Pixel 8 |
+| Device | android-phone-1 (Galaxy SM-N960U) **SM-N960U** `crownqltesq` — **not** Pixel 8 |
 | Sidecar | **not started** (`src/hosts/android.mjs` read only) |
 | Patch | **none** (see Windows path section) |
 
 ---
 
-## 1. Note 9 live ADB fingerprint
+## 1. android-phone-1 live ADB fingerprint
 
 `adb -s 27841130ae1c7ece get-state` → **`device`**.
 
@@ -199,7 +199,7 @@ No sanitizer. `path.join(GRZ_ROOT, 'models', 'NUL')` produces `C:\Users\brian\Do
 
 ---
 
-## 3. Android sidecar vs Termux+gateway (Note 9)
+## 3. Android sidecar vs Termux+gateway (android-phone-1)
 
 `src/hosts/android.mjs` is a **client stub only**. Default endpoint **`http://127.0.0.1:8199`**, `POST/GET` `${endpoint}/v1/sidecar/handshake`, `Authorization: Bearer ${token}`. Requires `protocol_version === 1` and a `nonce`. `fingerprint()` is handshake JSON (`android_version`, `abi`, `soc`, `driver`, `runtime`, `thermal_policy`). Token compare is `secureEquals`.
 
@@ -207,7 +207,7 @@ Selected from `bin/green-roomz.mjs` only when `GREEN_ROOMZ_ANDROID_SIDECAR` is s
 
 Loopback **127.0.0.1:8199** is **on-device**. Pointing qodesh’s Windows gateway at that URL would hit **qodesh**, not the phone, unless someone sets `adb reverse` (not done). The intended shape is: **gateway process on the phone** talking to a native sidecar on the same loopback.
 
-### Can Note 9 run Termux + gateway later?
+### Can android-phone-1 run Termux + gateway later?
 
 **Yes — that is the path.** Constraints from this plug:
 
@@ -218,9 +218,9 @@ Loopback **127.0.0.1:8199** is **on-device**. Pointing qodesh’s Windows gatewa
 - SELinux Enforcing, uid 2000, non-debuggable Termux — copy via `adb push` to `/sdcard` then Termux `cp`, not `run-as`.
 - No confirmed Magisk: stay in **userland** (Termux app dir / shared storage). Do not plan `/data/adb` modules.
 
-### Can Note 9 run a native sidecar later?
+### Can android-phone-1 run a native sidecar later?
 
-**Not with the current llama.android APK story.** Fleet already records llama.android **`minSdk 33` → Pixel 8 only**; Note 9 is API 29. The handshake adapter does not implement inference; a native sidecar would be a new Android service on `:8199` that this client can fingerprint. **Out of this dogfood.** CPU ELF via Termux does not need that sidecar.
+**Not with the current llama.android APK story.** Fleet already records llama.android **`minSdk 33` → Pixel 8 only**; android-phone-1 is API 29. The handshake adapter does not implement inference; a native sidecar would be a new Android service on `:8199` that this client can fingerprint. **Out of this dogfood.** CPU ELF via Termux does not need that sidecar.
 
 Pixel 8 (KernelSU, 16K, Tensor/Mali) is a **different** USB device. This serial is SDM845 / Adreno / 4K / no visible KSU.
 

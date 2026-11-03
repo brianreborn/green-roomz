@@ -99,9 +99,9 @@ Race’s config debt, still true in `config/agents.windows-mvp.json`:
 
 Do **not** fill profiles by fetching models. If anything is enabled later from files already on disk, copy the cpu-1 arg block first.
 
-### Note 9 is ADB-ready — not this MVP cut
+### android-phone-1 is ADB-ready — not this MVP cut
 
-`docs/fleet-targets.md`: shalom ADB to **SM-N960U / SDM845 / Adreno 630 / Android 10 / 5.7 GB** (`27841130ae1c7ece`). Android CPU pack / Termux / `config/agents.android.json` is a **later** fleet item. llama.android APK is minSdk 33 (Pixel 8), not Note 9 API 28. **Out of this Windows dogfood.** No `adb push`, no NDK sprint.
+`docs/fleet-targets.md`: shalom ADB to **SM-N960U / SDM845 / Adreno 630 / Android 10 / 5.7 GB** (`27841130ae1c7ece`). Android CPU pack / Termux / `config/agents.android.json` is a **later** fleet item. llama.android APK is minSdk 33 (Pixel 8), not android-phone-1 API 28. **Out of this Windows dogfood.** No `adb push`, no NDK sprint.
 
 ---
 
@@ -117,6 +117,6 @@ Stay on files already on qodesh. No Hugging Face, no CUDA 6.5 installer, no 1.5B
 6. **Optional TTS smoke** only if current serve already admits `speech-synthesis-agent` (piper.exe + onnx already in-tree). Missing piper still 503 by Wave 1. Do not fetch voices.
 7. **Help page gap:** `WINDOWS-MVP.md` points at `docs\help\index.html` — that tree is not on disk. Curl/chat-mvp is the client.
 8. **Hard rules unchanged:** CPU llama only; do not stop Linux cursor `:8080`/`:8187`; do not git push; nexus stays 0.5B JSON router.
-9. **Not this cut:** Note 9 / Android pack, vision/embed/rerank/guard/sd, Qwen2.5-1.5B, Qwen3-4B, CUDA 6.5, Vulkan on 8600 GT.
+9. **Not this cut:** android-phone-1 / Android pack, vision/embed/rerank/guard/sd, Qwen2.5-1.5B, Qwen3-4B, CUDA 6.5, Vulkan on 8600 GT.
 
 **Ship call:** Windows MVP dogfood is **usable on qodesh** for localhost chat (CPU Instruct + nexus + 7/7 parity + Wave 1 503). Health `degraded` is expected. Do not enlarge the model set to make the badge green.

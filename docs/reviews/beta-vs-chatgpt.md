@@ -60,7 +60,7 @@ Without new downloads (beta tonight):
 3. Dogfood `scripts\chat-mvp.cmd` and slash `/text` `/auto`. Expect slow, small-model chat. Pin with `lock_alias` if the client can.
 4. Keep missing specialists as **503**, not fake ChatGPT.
 
-To move the **product** score (not tonight, needs RAM/models): 1.5B Instruct if free RAM allows; real `/code`; piper; optional Note 9 Termux worker. Still not frontier Grok.
+To move the **product** score (not tonight, needs RAM/models): 1.5B Instruct if free RAM allows; real `/code`; piper; optional android-phone-1 Termux worker. Still not frontier Grok.
 
 ## E2E app loop (languages as needed)
 

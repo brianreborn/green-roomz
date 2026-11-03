@@ -145,7 +145,7 @@ Built: variants expansion, `pinned`, council fan-out, 3 judges, scorecard,
       are wired, the dedicated profile is not).
 - [ ] **Cascade / escalate** — run the cheap variant alone; convene the council
       only when its `/confidence` is low or its JSON fails the schema.
-- [ ] **Cross-host council** — fan out to note9 + qodesh + shalom over the peer
+- [ ] **Cross-host council** — fan out to android-phone-1 + qodesh + shalom over the peer
       allowlist. Blocked on host bring-ups (#2-#5).
 - [ ] **Judge = security-monitor** for policy-sensitive turns.
 - [ ] **Checkpoint the winner's KV** (`snapshotModel`) so the next similar request warm-starts from it.
@@ -166,7 +166,7 @@ Issues + `host/<name>` branches exist; actual work does not. Each: push local
 changes, cut a local checkout on the host, get `green-roomz serve` green, set the
 host's `default_variant`. Reference japanglify / UMAssisted layout.
 
-- [ ] **#2 note9** (SM-N960U, Android 10, no root, 5.7 GB, Termux). SELinux blocks
+- [ ] **#2 android-phone-1** (SM-N960U, Android 10, no root, 5.7 GB, Termux). SELinux blocks
       exec from `/data/local/tmp` and `/sdcard` — runtime must live in `~/grz-runtime`.
 - [ ] **#3 pixel8** (Tensor G3, KernelSU, 8 GB).
 - [ ] **#4 qodesh** (Athlon II X2, 8600GT 224 MB, 16 GB DDR3, Win11). GPU too

@@ -13,4 +13,4 @@ Grok Bot boards under `/workspace/reviews/` are not on this disk. What exists lo
 | Security-monitor requirements | `docs/security-monitor-requirements.md` | Pointer to the locked `src/monitor/` SHALLs (research copy not vendored). |
 | MVP parity last run | `data/mvp-parity-last.json` | Last battery result JSON: 2026-09-07 qodesh overall PASS 7/7. |
 | Wave 1 503 summary | `data/wave1-503-summary.md` | Change note: missing native specialist hops return 503, not resident fallback. |
-| Platform Note 9 + Windows paths | `docs/reviews/platform-note9-windows.md` | 2026-09-07 qodesh ADB fingerprint of SM-N960U + Windows CON/MAX_PATH/GRZ_ROOT review. |
+| Platform android-phone-1 + Windows paths | `docs/reviews/platform-android-windows.md` | 2026-09-07 qodesh ADB fingerprint of SM-N960U + Windows CON/MAX_PATH/GRZ_ROOT review. |

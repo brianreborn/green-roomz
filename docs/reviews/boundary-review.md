@@ -22,7 +22,7 @@ Windows-MVP baseline: `config/agents.windows-mvp.json` `gateway.host` = `127.0.0
 | Low | **Monitor chat snapshot dumps raw mailbox events (tickets unhashed).** `GET /v1/monitor/recent` maps `publicEvent` (sha256 ticket). `model: security-monitor-agent` stringifies `mailbox.recent()` as-is. | `src/gateway.mjs:517-533`, `src/gateway.mjs:396-401` | **Low.** Monitor alias is omitted from nexus AVAILABLE; still reachable via explicit `model`. |
 | Low | **Error JSON includes `error.details`.** `UnavailableError` details are `availability.missing` (paths / impractical reasons). Fine on loopback; noisy if LAN-exposed. | `src/gateway.mjs:455-461`, `src/errors.mjs:18-22` | **Low** on MVP localhost. |
 | Low | **Empty `remoteAddress` is treated as allowed** (`if (!ip \|\| LOOPBACK.has(ip)) return true`). TCP HTTP should always have a peer; fail-open if it does not. | `src/gateway.mjs:119-122` | **Low** on `listen(127.0.0.1)`. |
-| Info | **`hasAidRoot` defaults true** unless platform is note9/android. v1 still uncallable, so no execute. Do not later treat default-true as a Windows capability. | `src/monitor/respond.mjs:131-137` | Future trap on Win11, not a v1 execute hole. |
+| Info | **`hasAidRoot` defaults true** unless platform is android-phone-1/android. v1 still uncallable, so no execute. Do not later treat default-true as a Windows capability. | `src/monitor/respond.mjs:131-137` | Future trap on Win11, not a v1 execute hole. |
 | Info | **LAN session identity collapses to `allowlisted-peer`.** `x-session-id` theft works across peers sharing that identity. MVP identity is `loopback-dev` for all localhost clients (same class of issue, local only). | `src/gateway.mjs:37-47`, `src/sessions.mjs:24-32` | **N/A unless LAN bind.** |
 
 ## What is holding

@@ -7,7 +7,7 @@
  * A lone replica is not majority-of-itself for reboot-class.
  * 8080 / SAD / worker / logger cannot call lockdown/reboot/secure_reboot.
  * Grade is optional and separate from verb. SAD posts do not invoke respond.
- * Missing capability => reject. Note 9 / no AID_ROOT: secure_reboot rejects.
+ * Missing capability => reject. Android (e.g. android-phone-1) / no AID_ROOT: secure_reboot rejects.
  * halt(machine) is v1-illegal. Votes carry bootId; mismatch is not applied.
  * Vote TTL is caller-supplied (DEFAULT_VOTE_TTL_MS is undefined, not a SHALL).
  */
@@ -133,7 +133,8 @@ function hasAidRoot(opts, options) {
   if (explicit === true) return true;
   if (explicit === false) return false;
   const platform = String(opts.platform ?? options.platform ?? '').toLowerCase();
-  if (platform === 'note9' || platform === 'android' || platform === 'stock-note9') return false;
+  // 'note9' / 'stock-note9' kept as legacy aliases for older configs.
+  if (platform === 'android' || platform === 'android-phone-1' || platform === 'note9' || platform === 'stock-note9') return false;
   return true;
 }
 

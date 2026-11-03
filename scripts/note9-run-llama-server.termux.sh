@@ -1,4 +1,3 @@
-#!/system/bin/sh
-export LD_LIBRARY_PATH=/data/local/tmp/grz/lib:/data/local/tmp/grz/bin:${LD_LIBRARY_PATH}
-cd /data/local/tmp/grz
-exec /data/local/tmp/grz/bin/llama-server "$@"
+#!/data/data/com.termux/files/usr/bin/bash
+# Deprecated alias: renamed to android-run-llama-server.termux.sh (device now android-phone-1).
+exec bash "$(dirname "$0")/android-run-llama-server.termux.sh" "$@"
