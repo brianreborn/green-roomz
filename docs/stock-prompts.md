@@ -34,6 +34,7 @@ into one system message:
 | Layer | File | Applies to |
 |---|---|---|
 | agency | `policies/frames/agency.md` | all except the nexus and the critical agents |
+| use-prolog | `policies/frames/use-prolog.md` | all except the nexus and the critical agents (compiled from `green-agentz/skills/use_prolog/SKILL.md` per `REQ-SYS-07`) |
 | memory feedback loop | `policies/frames/memory-feedback-loop.md` | the **cognitive agents** (see below) |
 | confidence | `policies/frames/confidence.md` | all except the nexus and the critical agents |
 | handoff | `policies/frames/handoff.md` | the **narrow-job agents** — code + the three transducers |

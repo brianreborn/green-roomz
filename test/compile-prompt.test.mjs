@@ -18,11 +18,11 @@ test('stockPromptLayers: kernel-only for nexus and the critical agents', () => {
 });
 
 test('stockPromptLayers: MFL on the cognitive agents, handoff on the narrow-job agents', () => {
-  assert.deepEqual(stockPromptLayers('general-text-speculator'), ['agency', 'memory-feedback-loop', 'confidence']);
-  assert.deepEqual(stockPromptLayers('code-generation-agent'), ['agency', 'memory-feedback-loop', 'confidence', 'handoff']);
-  assert.deepEqual(stockPromptLayers('vision-layout-agent'), ['agency', 'confidence', 'handoff']);
-  assert.deepEqual(stockPromptLayers('audio-transcription-agent'), ['agency', 'confidence', 'handoff']);
-  assert.deepEqual(stockPromptLayers('image-generation-agent'), ['agency', 'confidence', 'handoff']);
+  assert.deepEqual(stockPromptLayers('general-text-speculator'), ['agency', 'use-prolog', 'memory-feedback-loop', 'confidence']);
+  assert.deepEqual(stockPromptLayers('code-generation-agent'), ['agency', 'use-prolog', 'memory-feedback-loop', 'confidence', 'handoff']);
+  assert.deepEqual(stockPromptLayers('vision-layout-agent'), ['agency', 'use-prolog', 'confidence', 'handoff']);
+  assert.deepEqual(stockPromptLayers('audio-transcription-agent'), ['agency', 'use-prolog', 'confidence', 'handoff']);
+  assert.deepEqual(stockPromptLayers('image-generation-agent'), ['agency', 'use-prolog', 'confidence', 'handoff']);
 });
 
 test('compileStockPrompt requires kernel text', () => {
@@ -43,13 +43,14 @@ test('compileStockPrompt: an over-long nexus kernel is rejected (assertNexusKern
   );
 });
 
-test('compileStockPrompt: general-text stacks agency, memory, confidence, then the kernel in order', () => {
+test('compileStockPrompt: general-text stacks agency, use-prolog, memory, confidence, then the kernel in order', () => {
   const out = compileStockPrompt('general-text-speculator', { kernelText: '# general-text-speculator\n\nhelp the user.' });
   const iAgency = out.indexOf('# Green-Roomz agent');
+  const iProlog = out.indexOf('# Symbolic Reasoning (use_prolog)');
   const iMem = out.indexOf('# Memory');
   const iConf = out.indexOf('# Confidence');
   const iKernel = out.indexOf('# general-text-speculator');
-  assert.ok(iAgency >= 0 && iMem > iAgency && iConf > iMem && iKernel > iConf, out);
+  assert.ok(iAgency >= 0 && iProlog > iAgency && iMem > iProlog && iConf > iMem && iKernel > iConf, out);
   assert.match(out, /derivation.*attention.*integration.*partition.*containment.*disintegration/s);
   assert.ok(out.endsWith('help the user.\n'));
 });
@@ -70,7 +71,7 @@ test('compileManifestPrompts: every non-variant agent, index carries frame + age
   for (const alias of prompts.keys()) assert.ok(!alias.includes('@'), `variant leaked: ${alias}`);
 
   assert.equal(index.version, 1);
-  assert.deepEqual(Object.keys(index.frames).sort(), ['agency', 'confidence', 'handoff', 'memory-feedback-loop']);
+  assert.deepEqual(Object.keys(index.frames).sort(), ['agency', 'confidence', 'handoff', 'memory-feedback-loop', 'use-prolog']);
   for (const [alias, meta] of Object.entries(index.agents)) {
     assert.equal(meta.sha256, sha256(prompts.get(alias)));
     assert.deepEqual(meta.layers, stockPromptLayers(alias));
