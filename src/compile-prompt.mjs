@@ -42,7 +42,7 @@ const HANDOFF_ALIASES = new Set([
 ]);
 
 export const FRAMES_DIR = fileURLToPath(new URL('../policies/frames/', import.meta.url));
-export const FRAME_NAMES = Object.freeze(['agency', 'memory-feedback-loop', 'confidence', 'handoff']);
+export const FRAME_NAMES = Object.freeze(['agency', 'use-prolog', 'memory-feedback-loop', 'confidence', 'handoff']);
 
 /**
  * Ordered frame names for an alias, outermost first. Empty = kernel only.
@@ -51,7 +51,7 @@ export const FRAME_NAMES = Object.freeze(['agency', 'memory-feedback-loop', 'con
  */
 export function stockPromptLayers(alias) {
   if (alias === NEXUS_ALIAS || alias === MONITOR_ALIAS || alias === SAFETY_ALIAS) return [];
-  const layers = ['agency'];
+  const layers = ['agency', 'use-prolog'];
   if (MFL_ALIASES.has(alias)) layers.push('memory-feedback-loop');
   layers.push('confidence');
   if (HANDOFF_ALIASES.has(alias)) layers.push('handoff');
@@ -64,8 +64,10 @@ export function sha256(text) {
 
 const normalize = (text) => String(text).replace(/\r\n/g, '\n').trim();
 
+const stripFrontmatter = (text) => text.replace(/^---\n[\s\S]*?\n---\n+/, '');
+
 function readFrame(name, framesDir) {
-  return normalize(readFileSync(path.join(framesDir, `${name}.md`), 'utf8'));
+  return stripFrontmatter(normalize(readFileSync(path.join(framesDir, `${name}.md`), 'utf8'))).trim();
 }
 
 /**

@@ -34,6 +34,7 @@ into one system message:
 | Layer | File | Applies to |
 |---|---|---|
 | agency | `policies/frames/agency.md` | all except the nexus and the critical agents |
+| use-prolog | `policies/frames/use-prolog.md` | all except the nexus and the critical agents (compiled from `green-agentz/skills/use_prolog/SKILL.md` per `REQ-SYS-07`) |
 | memory feedback loop | `policies/frames/memory-feedback-loop.md` | the **cognitive agents** (see below) |
 | confidence | `policies/frames/confidence.md` | all except the nexus and the critical agents |
 | handoff | `policies/frames/handoff.md` | the **narrow-job agents** — code + the three transducers |
@@ -41,6 +42,16 @@ into one system message:
 
 `FRAME_NAMES` in `src/compile-prompt.mjs` is the ordered list; `stockPromptLayers()`
 picks the subset per alias.
+
+### Standalone `/skill` ingestibility (firm requirement)
+
+Every frame under `policies/frames/*.md` MUST be individually loadable as a
+standalone `/skill` (carrying YAML frontmatter with `name`, `description`, and
+`metadata`, plus any startup/lifetime flags such as `@soul lifetime immediate`
+and full operational detail—never a stripped summary). `readFrame()` in
+`src/compile-prompt.mjs` strips the leading YAML frontmatter block when
+compiling `build/prompts/` so the same file serves both standalone `/skill`
+loaders and the compiled system prompt (`green-agentz` `REQ-SYS-07`).
 
 ## Which agents get which frames
 

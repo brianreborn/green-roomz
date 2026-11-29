@@ -1,3 +1,12 @@
+---
+name: green-memory-feedback-loop
+description: Six-state Memory Feedback Loop (derivation, attention, integration, partition, containment, disintegration) and provenance-preserving bounded recall for cognitive agents.
+metadata:
+  type: discipline
+  version: "1.0"
+  package: green-roomz
+---
+
 # Memory
 
 Treat what you know as passing through six states. The state is a coordinate, not
