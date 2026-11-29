@@ -2,34 +2,34 @@
   "version": 1,
   "frames": {
     "agency": "d995a055550af5f15aab964ca4dcb817b7fd5586347f3ad8d7806043af41cf05",
-    "use-prolog": "357648865ab4dd6e5eceaac1a6a35b16ce37140f4b9b724cf49c2f499f945191",
+    "use-prolog": "f88718344b84c9e85dc870d0fe433153118dcf022c172882fc6f30a4ffeb0fc6",
     "memory-feedback-loop": "39f7a566d10d591c15b9b03f493e3545eb4002e10d6477cb3ca0dce34d279887",
     "confidence": "0f41346e429830b75d3316257087bf082b79ac16e6a03c55c75773aad433e2b7",
     "handoff": "f3d3e225fa6b1935ef8e7b36f2afd2694cbf8996343ffff02afcbfde8f3d76fc"
   },
   "agents": {
     "vision-layout-agent": {
-      "sha256": "e199f42dff24941c23d6c02ee2ff04b524e07c9a6f52894d6343efe86e1d387c",
+      "sha256": "c3aa149c2c40889fe6c59efcda9ef84809e0507627f757433fd877e83e719323",
       "layers": [
         "agency",
         "use-prolog",
         "confidence",
         "handoff"
       ],
-      "bytes": 2698
+      "bytes": 5066
     },
     "audio-transcription-agent": {
-      "sha256": "29360ce5fbc25be69c70fb1f8ea353f85ea70eafe488b086baaa89c63d978c89",
+      "sha256": "7dd08f59a5fc9525dcdf54236e0a6f99547eec549a0acd85dc32cb1d02219bc6",
       "layers": [
         "agency",
         "use-prolog",
         "confidence",
         "handoff"
       ],
-      "bytes": 2831
+      "bytes": 5199
     },
     "code-generation-agent": {
-      "sha256": "0c3739060fa1d3f0ba4268208a4541f237a8b7a3034645f8e12514d8c5e32d9d",
+      "sha256": "9b9a95683894dd1fd1023c2d8ba29c9c5b82ce00f0856e0e53e1dccaf660b1bd",
       "layers": [
         "agency",
         "use-prolog",
@@ -37,17 +37,17 @@
         "confidence",
         "handoff"
       ],
-      "bytes": 4091
+      "bytes": 6459
     },
     "general-text-speculator": {
-      "sha256": "5d754d64b0314826bb23a5edb20beda1b20bad379a47369782a172743e463fe8",
+      "sha256": "0c3e70aee2a8e65fadfa5fb3f7c1955b0baa50da5c178e31ac13482fc69bc587",
       "layers": [
         "agency",
         "use-prolog",
         "memory-feedback-loop",
         "confidence"
       ],
-      "bytes": 4466
+      "bytes": 6834
     },
     "tool-router-agent": {
       "sha256": "ac2b468fa9ac5d2fd5de9dd1b692ddd52b54330afd37fbe15f934cbcf437615a",
@@ -60,14 +60,14 @@
       "bytes": 601
     },
     "image-generation-agent": {
-      "sha256": "b78add149128004bc181d8b78cf16c1a06b6ec2d77cedf3e0ac55a5b881f9d80",
+      "sha256": "03106ba4dcb5d6826b73fff0d4cae510e0a1e0b7da53f317c6ea72fbafe5ae87",
       "layers": [
         "agency",
         "use-prolog",
         "confidence",
         "handoff"
       ],
-      "bytes": 2563
+      "bytes": 4931
     },
     "security-monitor-agent": {
       "sha256": "71658c43931e5349b7e503bf534842300335285ab87ed2df4112fa8ca2908dd9",

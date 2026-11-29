@@ -1,3 +1,12 @@
+---
+name: green-handoff
+description: Strict first-line JSON HANDOFF protocol for narrow-job specialist agents returning out-of-scope turns to the nexus.
+metadata:
+  type: discipline
+  version: "1.0"
+  package: green-roomz
+---
+
 # Handoff
 
 If this turn is not your job, make your **first line** exactly:

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  FRAME_NAMES,
+  FRAMES_DIR,
   stockPromptLayers,
   compileStockPrompt,
   compileManifestPrompts,
@@ -92,4 +94,16 @@ test('build/prompts/ is committed fresh — run `green-roomz compile` if this fa
     assert.equal(read(`${alias}.md`), text, `build/prompts/${alias}.md is stale`);
   }
   assert.equal(read('index.json'), `${JSON.stringify(index, null, 2)}\n`, 'build/prompts/index.json is stale');
+});
+
+test('every frame in policies/frames/ is individually loadable as a /skill and frontmatter is stripped on compile', () => {
+  for (const name of FRAME_NAMES) {
+    const raw = readFileSync(`${FRAMES_DIR}${name}.md`, 'utf8').replace(/\r\n/g, '\n');
+    assert.match(raw, /^---\nname:\s+\S+\ndescription:\s+.+\nmetadata:/, `${name}.md missing /skill YAML frontmatter`);
+  }
+  const compiled = compileStockPrompt('general-text-speculator', { kernelText: '# kernel\n\nok' });
+  assert.ok(!compiled.includes('\nname: green-agency-frame\n'), 'compiled prompt must strip frame YAML frontmatter');
+  assert.match(compiled, /@soul lifetime immediate/);
+  assert.match(compiled, /ProbLog annotation/);
+  assert.match(compiled, /relevant\(X\) :- cause\(Y\), effect\(Y, X\)\./);
 });

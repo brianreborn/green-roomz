@@ -43,6 +43,16 @@ into one system message:
 `FRAME_NAMES` in `src/compile-prompt.mjs` is the ordered list; `stockPromptLayers()`
 picks the subset per alias.
 
+### Standalone `/skill` ingestibility (firm requirement)
+
+Every frame under `policies/frames/*.md` MUST be individually loadable as a
+standalone `/skill` (carrying YAML frontmatter with `name`, `description`, and
+`metadata`, plus any startup/lifetime flags such as `@soul lifetime immediate`
+and full operational detail—never a stripped summary). `readFrame()` in
+`src/compile-prompt.mjs` strips the leading YAML frontmatter block when
+compiling `build/prompts/` so the same file serves both standalone `/skill`
+loaders and the compiled system prompt (`green-agentz` `REQ-SYS-07`).
+
 ## Which agents get which frames
 
 **Cognitive agents** reason over a working set across turns — a set of things

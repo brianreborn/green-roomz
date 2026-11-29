@@ -64,8 +64,10 @@ export function sha256(text) {
 
 const normalize = (text) => String(text).replace(/\r\n/g, '\n').trim();
 
+const stripFrontmatter = (text) => text.replace(/^---\n[\s\S]*?\n---\n+/, '');
+
 function readFrame(name, framesDir) {
-  return normalize(readFileSync(path.join(framesDir, `${name}.md`), 'utf8'));
+  return stripFrontmatter(normalize(readFileSync(path.join(framesDir, `${name}.md`), 'utf8'))).trim();
 }
 
 /**
