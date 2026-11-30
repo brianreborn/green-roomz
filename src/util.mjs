@@ -182,13 +182,26 @@ const C0_C1 = /[\u0000-\u001F\u007F-\u009F]/g;
 const CSI = /\u001b\[[0-9;?]*[ -/]*[@-~]/g;
 const OSC = /\u001b\][\s\S]*?(?:\u0007|\u001b\\)/g;
 const LS_PS = /[\u2028\u2029]/g;
-const BIDI_ISOLATES = /[\u2066-\u2069]/g;
+// Format + bidi + BOM + ZW* + word joiner + TAG + variation selectors used as tags
+const COVERT_FORMAT = /[\u00AD\u034F\u061C\u180E\u200B-\u200F\u2028-\u202E\u2060-\u2064\u2066-\u206F\uFEFF\uFFF9-\uFFFB]/g; // includes U+2028 LS, U+2029 PS
+const TAG_CHARS = /\uDB40[\uDC00-\uDC7F]/g; // U+E0000–U+E007F as UTF-16
+const VS_SUP = /\uDB40[\uDD00-\uDDEF]/g;         // U+E0100–U+E01EF
 
 // Cf invisibles: ZW*/LRM/RLM, bidi embeds/overrides, word-joiner..nominal-digit block, BOM, tag chars.
 const CF_INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u{E0000}-\u{E007F}]/gu;
 
 export function stripControls(value) {
-  return String(value ?? '').replace(CF_INVISIBLE, '').replace(C0_C1, ' ').replace(LS_PS, ' ').replace(BIDI_ISOLATES, '').replace(/[ \t]{2,}/g, ' ').trim();
+  // LS/PS become spaces (existing header-safe behavior); remaining covert format/tags deleted.
+  // Keep main's CF_INVISIBLE (unicode tag range) and add F4 COVERT_FORMAT / VS supplementary.
+  return String(value ?? '')
+    .replace(CF_INVISIBLE, '')
+    .replace(C0_C1, ' ')
+    .replace(LS_PS, ' ')
+    .replace(COVERT_FORMAT, '')
+    .replace(TAG_CHARS, '')
+    .replace(VS_SUP, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
 }
 
 /** P0 SSE/ESC: defensive filter for model text bound for clients (keeps \t \n \r). */
@@ -199,11 +212,15 @@ export function stripInvisibleAndEsc(value) {
     .replace(/\u001b[@-_]?/g, '')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g, '')
     .replace(LS_PS, '')
-    .replace(CF_INVISIBLE, '');
+    .replace(CF_INVISIBLE, '')
+    .replace(COVERT_FORMAT, '')
+    .replace(TAG_CHARS, '')
+    .replace(VS_SUP, '');
 }
 
 export function stripEscapes(value) {
-  return stripInvisibleAndEsc(value);
+  // F4 trailing space/tab strip stays on stripEscapes only; stripInvisibleAndEsc keeps \t (SSE contract).
+  return stripInvisibleAndEsc(value).replace(/[ \t]+$/gm, '');
 }
 
 export function headerSafe(value, maxBytes = 240) {
